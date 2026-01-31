@@ -1,19 +1,6 @@
 ---
 import Layout from "../layouts/Inicio.astro";
 import sites from "../data/sites.json";
-type Site = {
-  "N°": number;
-  "SITE": string;
-  "OLD NAME": string;
-  "SEDE": string;
-  "NOMBRE PROPIETARIO": string;
-  "DIRECCION": string;
-  "LATITUD": number;
-  "LONGITUD": number;
-  "SUMINISTRO": number;
-  "DUEÑO SUMINISTRO": string;
-  "EMPRESA": string;
-};
 ---
 
 <Layout title="Bitel | SITE INFO">
@@ -25,43 +12,44 @@ type Site = {
             <input id="search" placeholder="Ej: LIC0044" />
             <button id="btnBuscar">Buscar</button>
         </div>
-
-        {
-            sites.map((site : Site) => (
-                <div class="card">
-                    <div class="card-header">
-                        <h3>{site.SITE}</h3>
-                    </div>
-                    <div class="card-body">
-                        <p>
-                            <strong>SEDE:</strong> {site["SEDE"]}
-                        </p>
-                        <p>
-                            <strong>OLD NAME:</strong> {site["OLD NAME"]}
-                        </p>
-                        <p>
-                            <strong>PROPIETARIO:</strong>{" "}
-                            {site["NOMBRE PROPIETARIO"]}
-                        </p>
-                        <p>
-                            <strong>DIRECCIÓN:</strong> {site["DIRECCION"]}
-                        </p>
-                        <p>
-                            <strong>EMPRESA:</strong> {site["EMPRESA"]}
-                        </p>
-                    </div>
-                </div>
-            ))
-        }
         <div class="result">
             <p><strong>SITE:</strong> <span id="site"></span></p>
             <p><strong>SEDE:</strong> <span id="sede"></span></p>
             <p><strong>OLD NAME:</strong> <span id="oldname"></span></p>
             <p><strong>PROPIETARIO:</strong> <span id="owner"></span></p>
             <p><strong>DIRECCIÓN:</strong> <span id="direccion"></span></p>
+            <p><strong>COORDENADAS:</strong> <span id="coordenadas"></span></p>
+            <p><strong>SUMINISTRO:</strong> <span id="suministro"></span></p>
             <p><strong>EMPRESA:</strong> <span id="empresa"></span></p>
         </div>
     </div>
-</Layout>
 
-<script type="module"></script>
+
+
+</Layout>
+<script define:vars={{ sites }}>
+  const btnBuscar = document.getElementById("btnBuscar");
+  const input = document.getElementById("search");
+
+  btnBuscar.addEventListener("click", () => {
+    const codigo = input.value.trim().toUpperCase();
+
+    const resultado = sites.find(s =>
+      s["SITE"] && s["SITE"].toUpperCase() === codigo
+    );
+
+    if (!resultado) {
+      alert("Site no encontrado");
+      return;
+    }
+    document.getElementById("coordenadas").textContent = resultado["LATITUD"] + ", " + resultado["LONGITUD"];
+    document.getElementById("suministro").textContent = resultado["SUMINISTRO"] ?? "";
+    document.getElementById("site").textContent = resultado["SITE"] ?? "";
+    document.getElementById("sede").textContent = resultado["SEDE"] ?? "";
+    document.getElementById("oldname").textContent = resultado["OLD NAME"] ?? "";
+    document.getElementById("owner").textContent = resultado["NOMBRE PROPIETARIO"] ?? "";
+    document.getElementById("direccion").textContent = resultado["DIRECCION"] ?? "";
+    document.getElementById("empresa").textContent = resultado["EMPRESA"] ?? "";
+  });
+</script>
+

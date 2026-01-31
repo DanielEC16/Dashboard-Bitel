@@ -1,0 +1,20 @@
+---
+import Layout from "../../layouts/Inicio.astro";
+import Boton from "../../components/boton.astro";
+---
+
+<Layout title="Bitel | DOCUMENTOS">
+    <div class="button-container">
+        <Boton href="/indoor" title="STATEMENT INDOOR" />
+        <Boton href="/outdoor" title="STATEMENT OUTDOOR" />
+        <Boton href="/adicional" title="STATEMENT ADICIONALES" />
+    </div>
+</Layout>
+
+<style>
+    .button-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+</style>

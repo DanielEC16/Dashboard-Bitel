@@ -1,0 +1,38 @@
+[
+    {
+        "id": 1,
+        "name": "MAYCOL DIONICIO VEGA MENDOZA",
+        "dni": "46467866",
+        "cargo": "TECNICO"
+    },
+    {
+        "id": 2,
+        "name": "PIERO MONTOYA PALACIOS",
+        "dni": "75700423",
+        "cargo": "TECNICO"
+    },
+    {
+        "id": 3,
+        "name": "TORRE BENITO JOSE ABEL",
+        "dni": "46066250",
+        "cargo": "TECNICO"
+    },
+    {
+        "id": 4,
+        "name": "ENRIQUE YORKAEF HUAMAN VIDAL",
+        "dni": "71924875",
+        "cargo": "TECNICO"
+    },
+    {
+        "id": 5,
+        "name": "PALOMARES POMASUNCO RODY JESUS",
+        "dni": "44374039",
+        "cargo": "TECNICO"
+    },
+    {
+        "id": 6,
+        "name": "CONDURE AGILAS FABIAN CESAR",
+        "dni": "70851519",
+        "cargo": "TECNICO"
+    }
+]

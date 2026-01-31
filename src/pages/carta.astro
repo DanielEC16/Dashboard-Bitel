@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Inicio.astro";
+import CartaAcceso from "../components/CartaAcceso.jsx";
+import sites from "../data/sites.json";
+import personal from "../data/personal.json";
+---
+
+<Layout title="Carta de Acceso">
+  <CartaAcceso client:load sites={sites} personal={personal} />
+</Layout>

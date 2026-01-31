@@ -1,0 +1,26 @@
+.conteiner-content{
+    background: transparent;
+    border: 1px solid rgb(255, 255, 255,0.5);
+    backdrop-filter: blur(5px);
+    border-radius: 20px;
+    padding: 30px 40px;
+    h2{
+        text-align: center;
+    }
+    width: fit-content;
+    form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    .personal-seleccionable {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(2 , 1fr);
+        gap: 10px;
+    }
+    button{
+        margin: 0 auto;
+        padding: 10px 30px;
+    }
+  }
+}
